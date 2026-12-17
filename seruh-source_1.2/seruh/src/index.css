@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF6EF;
+  --color-cream: #F2EBDD;
+  --color-card: #FFFDF8;
+  --color-charcoal: #2E2A33;
+  --color-softink: #6F6674;
+  --color-faint: #A49AA8;
+  --color-rose: #B76E79;
+  --color-rosedeep: #9A545F;
+  --color-roseveil: #F4E3E2;
+  --color-lavender: #A99BB8;
+  --color-gold: #C2A878;
+  --color-linec: #E9E0D1;
+
+  --font-display: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "Karla", "Segoe UI", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: #FAF6EF;
+  color: #2E2A33;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #B76E79;
+  color: #FAF6EF;
+}
+
+:focus-visible {
+  outline: 2px solid #B76E79;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* film grain over the hero */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* slow drifting atmosphere blobs */
+@keyframes drift-a {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(6vw, -4vh) scale(1.12); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes drift-b {
+  0%   { transform: translate(0, 0) scale(1.05); }
+  50%  { transform: translate(-5vw, 5vh) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1.05); }
+}
+@keyframes drift-c {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(3vw, 6vh) scale(1.08); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.blob { position: absolute; border-radius: 9999px; filter: blur(90px); will-change: transform; }
+.blob-a { animation: drift-a 26s ease-in-out infinite; }
+.blob-b { animation: drift-b 32s ease-in-out infinite; }
+.blob-c { animation: drift-c 38s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .blob-a, .blob-b, .blob-c { animation: none; }
+}
